@@ -1,19 +1,15 @@
 class Solution {
-    public int peakIndexInMountainArray(int[] A) {
-        int st = 1;
-        int end = A.length - 2;
-        while (st <= end) {
-            int mid = st + (end - st) / 2;
-            if (A[mid - 1] < A[mid] && A[mid] > A[mid + 1]) {
-                return mid;
-            }
-            else if (A[mid - 1] < A[mid]) {
-                st = mid + 1;
-            }
-            else {
-                end = mid - 1;
+    public int peakIndexInMountainArray(int[] arr) {
+        int left = 0;
+        int right = arr.length - 1;
+        while (left < right) {
+            int mid = left + (right - left) / 2;
+            if (arr[mid] < arr[mid + 1]) {
+                left = mid + 1;
+            } else {
+                right = mid;
             }
         }
-        return -1;
+        return left;
     }
 }
